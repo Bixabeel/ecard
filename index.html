@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tarjetas Digitales Inteligentes | Abundia</title>
+  <meta name="description" content="Tarjetas digitales personalizadas, interactivas y compartibles. Una nueva forma de presentarte profesionalmente." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #0e0e0e;
+      --accent: #00ffff;
+      --accent-soft: rgba(0,255,255,0.15);
+      --text: #e5e5e5;
+      --muted: #8a8a8a;
+      --border: #1e1e1e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #080808, #000);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    body { min-height: 100vh; overflow-x: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ===================== */
+    /* HEADER / NAV */
+    /* ===================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(5,5,5,0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(14,14,14,0.6);
+    }
+    .menu-toggle:active { transform: translateY(1px); }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+    }
+
+    nav ul li a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .25s ease;
+    }
+    nav ul li a:hover { color: var(--accent); }
+
+    /* ===================== */
+    /* HERO */
+    /* ===================== */
+    .hero {
+      padding: 140px 20px 90px;
+      text-align: center;
+      max-width: 980px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 6vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      max-width: 760px;
+      margin: auto;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===================== */
+    /* SECTIONS */
+    /* ===================== */
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .section-title h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ===================== */
+    /* GRID BENEFITS */
+    /* ===================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #0d0d0d, #070707);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at 30% 10%, rgba(0,255,255,0.12), transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(123,0,255,0.10), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 40px var(--accent-soft);
+      border-color: rgba(0,255,255,0.25);
+    }
+
+    .card i {
+      font-size: 26px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===================== */
+    /* LIVE DEMO (PREVIEW) */
+    /* ===================== */
+    .demo-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .demo-copy {
+      background: linear-gradient(180deg, #0c0c0c, #070707);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .demo-copy h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .demo-copy p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .demo-bullets {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .demo-bullets div {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .demo-bullets i {
+      color: var(--accent);
+      margin-top: 3px;
+      min-width: 16px;
+    }
+
+    .demo-frame {
+      border-radius: 18px;
+      border: 1px solid rgba(0,255,255,0.18);
+      background: linear-gradient(180deg, #0b0b0b, #050505);
+      box-shadow: 0 0 55px rgba(0,255,255,0.10);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .demo-topbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.9);
+    }
+
+    .demo-title {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .demo-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 10px rgba(0,255,255,0.08);
+    }
+
+    .demo-title span {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
+    }
+
+    .demo-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .mini-btn {
+      font-size: 12px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(14,14,14,0.65);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mini-btn:hover {
+      border-color: rgba(0,255,255,0.28);
+      box-shadow: 0 0 26px rgba(0,255,255,0.10);
+      transform: translateY(-1px);
+    }
+
+    .mini-btn:active { transform: translateY(0px); }
+    .mini-btn i { color: var(--accent); }
+
+    .demo-viewport {
+      position: relative;
+      width: 100%;
+      /* “Device-like” height, buena para desktop y móvil */
+      height: 720px;
+      max-height: 78vh;
+      background: #000;
+    }
+
+    iframe.demo-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .demo-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      text-align: center;
+      background: radial-gradient(circle at 30% 10%, rgba(0,255,255,0.10), rgba(0,0,0,0.88));
+      border-top: 1px solid rgba(0,255,255,0.10);
+    }
+
+    .demo-overlay .overlay-box {
+      max-width: 460px;
+      background: rgba(12,12,12,0.78);
+      border: 1px solid rgba(0,255,255,0.18);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 0 40px rgba(0,255,255,0.08);
+    }
+
+    .demo-overlay h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .demo-overlay p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .primary-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,255,255,0.25);
+      background: rgba(0,255,255,0.10);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      transition: all .25s ease;
+    }
+    .primary-btn:hover {
+      background: rgba(0,255,255,0.18);
+      box-shadow: 0 0 36px rgba(0,255,255,0.12);
+      transform: translateY(-1px);
+    }
+    .primary-btn i { color: var(--accent); }
+
+    /* ===================== */
+    /* SUBTLE OFFER */
+    /* ===================== */
+    .highlight {
+      background: linear-gradient(135deg, rgba(0,255,255,0.08), transparent);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .highlight h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .highlight p {
+      max-width: 760px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ===================== */
+    /* CONTACT */
+    /* ===================== */
+    .contact { text-align: center; }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: #0e0e0e;
+      cursor: pointer;
+      transition: all .25s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 30px var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===================== */
+    /* RESPONSIVE */
+    /* ===================== */
+    @media (max-width: 960px) {
+      .demo-wrap { grid-template-columns: 1fr; }
+      .demo-viewport { height: 680px; max-height: 74vh; }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 62px;
+        right: 20px;
+        background: rgba(10,10,10,0.96);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        flex-direction: column;
+        padding: 14px;
+        display: none;
+        min-width: 210px;
+      }
+      nav ul.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    /* iPhone 8 / pantallas pequeñas */
+    @media (max-width: 420px) {
+      .hero { padding: 130px 16px 80px; }
+      section { padding: 70px 16px; }
+      .demo-copy { padding: 22px; }
+      .demo-title span { max-width: 200px; }
+      .demo-viewport { height: 620px; max-height: 72vh; }
+      .mini-btn { padding: 9px 10px; }
+      .btn { width: 100%; justify-content: center; }
+      .contact-buttons { gap: 10px; }
+    }
+
+    /* Preferencias de accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">Tarjeta Digital</div>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" onclick="toggleMenu()">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <nav aria-label="Navegación principal">
+      <ul id="menu">
+        <li><a href="#beneficios" onclick="closeMenu()">Beneficios</a></li>
+        <li><a href="#demo" onclick="closeMenu()">Demo</a></li>
+        <li><a href="#personalizacion" onclick="closeMenu()">Personalización</a></li>
+        <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Una nueva forma de <span>presentarte</span><br>en el mundo digital</h1>
+    <p>
+      Las tarjetas digitales interactivas transforman un simple contacto
+      en una experiencia profesional: moderna, compartible y memorable.
+    </p>
+  </section>
+
+  <section id="beneficios">
+    <div class="section-title">
+      <h2>¿Por qué una tarjeta digital?</h2>
+      <p>No es solo “tus datos”. Es una forma de dejar una impresión clara, inmediata y profesional.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <i class="fas fa-bolt" aria-hidden="true"></i>
+        <h3>Compartición instantánea</h3>
+        <p>Comparte tu tarjeta por QR, enlace, WhatsApp o redes sociales en segundos. Sin fricción.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-layer-group" aria-hidden="true"></i>
+        <h3>Todo en un solo lugar</h3>
+        <p>Teléfono, correo, redes, web y accesos rápidos, organizados con una estética premium.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-mobile-screen" aria-hidden="true"></i>
+        <h3>Optimizada para móviles</h3>
+        <p>Diseñada para verse bien incluso en pantallas pequeñas (por ejemplo iPhone 8) y equipos antiguos.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-seedling" aria-hidden="true"></i>
+        <h3>Moderna y sostenible</h3>
+        <p>Menos papel, más eficiencia. Tu información siempre disponible, siempre actualizable.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <h3>Percepción de marca</h3>
+        <p>Una tarjeta digital bien diseñada eleva tu presencia y transmite tecnología, orden y confianza.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-qrcode" aria-hidden="true"></i>
+        <h3>Acciones en un toque</h3>
+        <p>Botones que llevan a WhatsApp/Telegram/web directamente: menos pasos, más conversiones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== -->
+  <!-- DEMO EN VIVO EMBEBIDA -->
+  <!-- ===================== -->
+  <section id="demo">
+    <div class="section-title">
+      <h2>Demo en vivo</h2>
+      <p>
+        Aquí puedes ver la experiencia real funcionando. Es interactiva: toca botones, gira la tarjeta, prueba el flujo.
+      </p>
+    </div>
+
+    <div class="demo-wrap">
+      <div class="demo-copy">
+        <h3>Lo que verás en el preview</h3>
+        <p>
+          Una tarjeta digital con estética tecnológica e interactividad real: diseño, animaciones, acciones directas,
+          exportación de contacto y accesos rápidos. La idea no es “mostrar información”, sino crear una experiencia.
+        </p>
+
+        <div class="demo-bullets">
+          <div><i class="fas fa-check" aria-hidden="true"></i><span>Interactividad real (no solo un PDF o una imagen).</span></div>
+          <div><i class="fas fa-check" aria-hidden="true"></i><span>Acciones directas a mensajería y enlaces con un toque.</span></div>
+          <div><i class="fas fa-check" aria-hidden="true"></i><span>Diseño adaptable para móvil y escritorio.</span></div>
+          <div><i class="fas fa-check" aria-hidden="true"></i><span>Personalizable a tu identidad visual (colores, layout, estilo).</span></div>
+        </div>
+      </div>
+
+      <div class="demo-frame" aria-label="Preview interactivo de tarjeta digital">
+        <div class="demo-topbar">
+          <div class="demo-title">
+            <div class="demo-dot"></div>
+            <div class="demo-dot"></div>
+            <div class="demo-dot"></div>
+            <span id="demoUrlLabel">Cargando demo…</span>
+          </div>
+
+          <div class="demo-actions">
+            <button class="mini-btn" type="button" onclick="reloadDemo()" aria-label="Recargar demo">
+              <i class="fas fa-rotate-right" aria-hidden="true"></i> Recargar
+            </button>
+
+            <button class="mini-btn" type="button" onclick="openDemoNewTab()" aria-label="Abrir demo en nueva pestaña">
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Abrir
+            </button>
+
+            <button class="mini-btn" type="button" onclick="toggleFullscreen()" aria-label="Pantalla completa del preview">
+              <i class="fas fa-expand" aria-hidden="true"></i> Full
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-viewport" id="demoViewport">
+          <iframe
+            id="demoIframe"
+            class="demo-iframe"
+            title="Demo en vivo de tarjeta digital"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock allow-modals"
+          ></iframe>
+
+          <!-- Overlay de carga (se quita al cargar el iframe) -->
+          <div class="demo-overlay" id="demoOverlay">
+            <div class="overlay-box">
+              <h4>Preview interactivo</h4>
+              <p>
+                Para rendimiento, el demo se carga al llegar a esta sección.
+                Si no carga por tu red/dispositivo, puedes abrirlo aparte.
+              </p>
+              <button class="primary-btn" type="button" onclick="loadDemo(true)">
+                <i class="fas fa-play" aria-hidden="true"></i> Cargar demo ahora
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="personalizacion">
+    <div class="highlight">
+      <h3>Diseñada a tu medida</h3>
+      <p>
+        Cada tarjeta se construye de forma completamente personalizada:
+        colores, estructura, animaciones, contenido y estilo visual,
+        alineándose con tu identidad profesional y con lo que quieres que la gente sienta al abrirla.
+        <br><br>
+        Y si buscas una presencia digital coherente, esta experiencia puede integrarse dentro de un sitio web completo,
+        logrando una continuidad natural entre tu primer contacto y tu presencia online.
+        <span style="color: rgba(0,255,255,0.85);"> (Astraibot.com)</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="section-title">
+      <h2>Hablemos</h2>
+      <p>Estoy disponible para consultas y propuestas personalizadas.</p>
+    </div>
+
+    <div class="contact-buttons">
+      <a class="btn" href="mailto:abundiatech@engineer.com" aria-label="Enviar email a Abundia Tech">
+        <i class="fas fa-envelope" aria-hidden="true"></i> Email
+      </a>
+
+      <a class="btn" href="https://t.me/abundiatech" target="_blank" rel="noopener" aria-label="Abrir Telegram @abundiatech">
+        <i class="fab fa-telegram" aria-hidden="true"></i> Telegram
+      </a>
+
+      <a class="btn" href="https://wa.me/5067223222795" target="_blank" rel="noopener" aria-label="Abrir WhatsApp +506 7223 22795">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © Abundia · Tarjetas Digitales Personalizadas
+</footer>
+
+<script>
+  // =====================
+  // Config (cambia aquí si quieres otra URL)
+  // =====================
+  const DEMO_URL = "https://bixabeel.github.io/Sebastian-eCard/";
+  const menu = document.getElementById('menu');
+
+  function toggleMenu() { menu.classList.toggle('show'); }
+  function closeMenu() { menu.classList.remove('show'); }
+
+  // Cerrar menú al tocar fuera (móvil)
+  document.addEventListener('click', (e) => {
+    const isToggle = e.target.closest('.menu-toggle');
+    const isMenu = e.target.closest('#menu');
+    if (!isToggle && !isMenu) closeMenu();
+  }, { passive: true });
+
+  // =====================
+  // Demo loader (lazy + botón)
+  // =====================
+  const iframe = document.getElementById('demoIframe');
+  const overlay = document.getElementById('demoOverlay');
+  const demoUrlLabel = document.getElementById('demoUrlLabel');
+  const demoViewport = document.getElementById('demoViewport');
+
+  let demoLoaded = false;
+
+  function loadDemo(force) {
+    if (demoLoaded && !force) return;
+
+    demoUrlLabel.textContent = DEMO_URL;
+
+    // Cache-bust opcional si force
+    const url = force ? (DEMO_URL + (DEMO_URL.includes('?') ? '&' : '?') + 'v=' + Date.now()) : DEMO_URL;
+
+    iframe.src = url;
+    demoLoaded = true;
+
+    // Ocultar overlay cuando cargue
+    iframe.addEventListener('load', () => {
+      overlay.style.display = 'none';
+    }, { once: true });
+
+    // Si falla (bloqueos de red), dejamos overlay y label útil
+    iframe.addEventListener('error', () => {
+      overlay.style.display = 'grid';
+      demoUrlLabel.textContent = "No se pudo cargar. Usa Abrir.";
+    }, { once: true });
+  }
+
+  function reloadDemo() {
+    loadDemo(true);
+  }
+
+  function openDemoNewTab() {
+    window.open(DEMO_URL, "_blank", "noopener");
+  }
+
+  function toggleFullscreen() {
+    // Fullscreen del contenedor del preview (más estable que fullscreen del iframe)
+    const el = demoViewport;
+    const doc = document;
+
+    const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+    if (!isFs) {
+      if (el.requestFullscreen) el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (doc.exitFullscreen) doc.exitFullscreen();
+      else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+    }
+  }
+
+  // Lazy load cuando el usuario llega a la sección demo
+  document.addEventListener('DOMContentLoaded', () => {
+    demoUrlLabel.textContent = "Demo listo (carga inteligente)";
+
+    // IntersectionObserver (con fallback para navegadores antiguos)
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            loadDemo(false);
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      const demoSection = document.getElementById('demo');
+      if (demoSection) obs.observe(demoSection);
+    } else {
+      // Fallback: carga tras un pequeño delay (navegadores muy antiguos)
+      setTimeout(() => loadDemo(false), 1200);
+    }
+  });
+</script>
+
+</body>
+</html>
